@@ -4,7 +4,7 @@
 # Written by the tests; see src/testing/ledger.ts for what ✓, ✗ and ? mean
 # and how to update it.
 #
-# 4710 entries: 419 checked, of which 1 wrong; 4291 unchecked.
+# 4710 entries: 426 checked, of which 1 wrong; 4284 unchecked.
 
 ## arla.fi : 313 lines and sentences, 287 entries
 
@@ -680,7 +680,7 @@
   ×1.5: ¾ tl yrttisuolaa
 ? "½ tl mustapippurit myllystä"
   ×1.5: ¾ tl mustapippurit myllystä
-? "1 appelsiinin raastettu kuori tai 2 tl vaniljasokeria"
+✓ "1 appelsiinin raastettu kuori tai 2 tl vaniljasokeria"
   ×1.5: 1½ appelsiinin raastettu kuori tai 3 tl vaniljasokeria
 ? "3 tlk tomaattimurskaa, à 400 g"
   us: 3 tlk tomaattimurskaa, à 14 unssia
@@ -884,7 +884,7 @@
   ×1.5: 6 skin-on chicken breasts
 ? "1 red onion finely sliced"
   ×1.5: 1½ red onion finely sliced
-? "2 garlic cloves finely chopped"
+✓ "2 garlic cloves finely chopped"
   ×1.5: 3 garlic cloves finely chopped
 ? "1 tsp sumac"
   ×1.5: 1½ tsp sumac
@@ -2888,7 +2888,7 @@
   metric: Carefully turn it right side up, sprinkle the top with the remaining 0.8 dl cheese, and return it to the oven for about 2 minutes, just until the cheese softens and starts to melt.
 ? "step: To shape the rolls: Place the dough on a lightly floured surface and roll it into an 18\" x 8\" rectangle, roughly 1/4” thick."
   metric: To shape the rolls: Place the dough on a lightly floured surface and roll it into a 46 × 20 cm rectangle, roughly 5 mm thick.
-? "step: To add the filling: Brush the oil evenly over the dough, covering all but a 1/2” strip along one long side."
+✓ "step: To add the filling: Brush the oil evenly over the dough, covering all but a 1/2” strip along one long side."
   metric: To add the filling: Brush the oil evenly over the dough, covering all but a 1 cm strip along one long side.
 ? "step: Sprinkle on the cheeses and Pizza Seasoning, leaving the same 1/2\" strip uncovered."
   metric: Sprinkle on the cheeses and Pizza Seasoning, leaving the same 1 cm strip uncovered.
@@ -3181,7 +3181,7 @@
   ×1.5: 1½pss taco-mausteseosta
 ? "1pakkaus taco-kuoria"
   ×1.5: 1½pakkausta taco-kuoria
-? "1kpl granaattiomena"
+✓ "1kpl granaattiomena"
   ×1.5: 1½kpl granaattiomena
 ? "2dl Kookosvettä"
   us: ¾ kuppia + 1½ rkl Kookosvettä
@@ -5236,7 +5236,7 @@
   metric: Preheat the oven to 140°C.
 ? "step: Spread the almonds in a 15x10x1-inch pan and bake them until they're golden brown, six to nine minutes, stirring occasionally."
   metric: Spread the almonds in a 38 × 25 × 2.5 cm pan and bake them until they're golden brown, six to nine minutes, stirring occasionally.
-? "step: Preheat oven to 350°."
+✓ "step: Preheat oven to 350°."
   metric: Preheat oven to 180°C.
 ? "step: Transfer to a 9x5-in. loaf pan coated with cooking spray."
   metric: Transfer to a 23 × 13 cm loaf pan coated with cooking spray.
@@ -8244,7 +8244,7 @@
   ×1.5: 3 (225 g) packages cream cheese, softened
 ? "1 pinch dried oregano"
   ×1.5: 1½ pinches dried oregano
-? "1 pinch garlic powder"
+✓ "1 pinch garlic powder"
   ×1.5: 1½ pinches garlic powder
 ? "5 (10 inch) flour tortillas"
   metric: 5 (25 cm) flour tortillas
@@ -9055,7 +9055,7 @@
   ×1.5: 450ml/15fl oz red wine 
 ? "1 sprig rosemary "
   ×1.5: 1½ sprigs rosemary 
-? "500ml/18fl oz lamb stock "
+✓ "500ml/18fl oz lamb stock "
   us: 2 cups/18fl oz lamb stock 
   ×1.5: 750ml/27fl oz lamb stock 
 ? "320g ready rolled shortcrust pastry, cut into thin strips"

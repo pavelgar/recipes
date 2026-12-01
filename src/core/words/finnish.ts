@@ -107,12 +107,19 @@ const GRADES: ReadonlyArray<readonly [string, string]> = [
 ]
 
 // The stems a form can have: the form itself, read as a word without an
-// ending, and the form without each ending it may have.
-function stems(form: string): Set<string> {
+// ending, and the form without each ending it may have. A bare form
+// reads only what it shows, with nothing after it, so it keeps the
+// final n of a word in -ton or -tön, which is the suffix's own:
+// "munaton" is muna + ton, whose other forms are "munatonta" and
+// "munattoma-", never a stem "munato". Search cuts that n anyway, since
+// "juuston" is "juusto" with the genitive n, and the two can't be told
+// apart.
+function stems(form: string, bare: boolean): Set<string> {
   const all = new Set([form])
   const cut: Array<string> = []
   for (const ending of ENDINGS) {
     if (!form.endsWith(ending)) continue
+    if (bare && ending === 'n' && /t[oö]n$/.test(form)) continue
     const stem = form.slice(0, -ending.length)
     if (stem.length < 3 || ![...stem].some(isVowel)) continue
     // One-letter endings follow a vowel: "kala-a", "kala-n", "kala-t", but
@@ -191,5 +198,29 @@ function keys(stem: string): Array<string> {
 // The keys of a lowercase Finnish word.
 export function finnishKeys(word: string): Array<string> {
   if (word.length < 3) return [word]
-  return uniq([...stems(word)].flatMap(keys))
+  return uniq([...stems(word, false)].flatMap(keys))
+}
+
+// The keys of a stem read bare, as a tag stands: a stem ending in a
+// consonant meets the e or i its word adds before endings ("dijon",
+// "dijoni-n"), but that e or i never stands bare, so the bare reading
+// keeps only the stem's own key: "chill" and "chilli" stay apart. A
+// form with an ending on it still reads its cut stems by keys():
+// "lohta" meets "lohi" on the cut stem "loh".
+function bareKeys(stem: string): Array<string> {
+  return isVowel(stem.at(-1) ?? '') ? keys(stem) : [grade(stem)]
+}
+
+// The keys of a lowercase Finnish word read bare, as a tag is written:
+// standing alone, with no ending after it. wordKeys, for search, reads
+// endings out of a word even when it stands alone; here the readings
+// that assume an ending the word doesn't show don't count (stems() and
+// bareKeys() explain the two).
+export function finnishTagKeys(word: string): Array<string> {
+  if (word.length < 3) return [word]
+  return uniq(
+    [...stems(word, true)].flatMap((stem) =>
+      stem === word ? bareKeys(stem) : keys(stem),
+    ),
+  )
 }

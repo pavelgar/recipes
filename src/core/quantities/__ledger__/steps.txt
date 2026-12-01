@@ -3,7 +3,7 @@
 # Written by the tests; see src/testing/ledger.ts for what ✓, ✗ and ? mean
 # and how to update it.
 #
-# 892 entries: 221 checked, of which 2 wrong; 671 unchecked.
+# 892 entries: 226 checked, of which 2 wrong; 666 unchecked.
 
 ## arla.fi (fi, metric): 33 sentences, 33 entries; 21 with quantities
 
@@ -114,7 +114,7 @@
 ? "Bake for 35-40 mins until golden brown and bubbling."
 ? "Cook for 6-8 mins until well browned and golden, then flip and cook for 2-3 mins until just golden, they don’t need to be cooked through at this point."
 ? "Cook for 2-3 mins before stirring in the spices."
-? "Cook for 1-2 mins until fragrant, then splash in the chicken stock, scraping the bottom to remove any browned bits."
+✓ "Cook for 1-2 mins until fragrant, then splash in the chicken stock, scraping the bottom to remove any browned bits."
 ✓ "Bring to a simmer, nestle the chicken breasts back in, skin-side up and cook for 8-10 mins until reduced and the chicken is cooked through."
 ? "Heat the oven to 200C/180C fan/gas 6."
   200 °C  [200C]
@@ -310,7 +310,7 @@
 ✓ "Using end of wooden spoon, make 1/2-inch circle indentation in center of each cookie."
   0.5 in  [1/2-inch]
 ? "Cool completely, about 20 minutes."
-? "Squeeze bag to fill opening, about 1/4 teaspoon per cookie."
+✓ "Squeeze bag to fill opening, about 1/4 teaspoon per cookie."
   ~0.25 tsp  [1/4 teaspoon]
 ? "Line 13x9-inch pan with foil, letting foil hang 2 inches over sides of pan."
   13x9 in  [13x9-inch]
@@ -648,7 +648,7 @@
   450 °F  [450°F]
 ? "When ready to serve, top and bake in a preheated 450°F oven, adding a couple of minutes to the baking times noted above."
   450 °F  [450°F]
-? "To make the waffles: Weigh your masa harina; or measure it by gently spooning into a cup, then sweeping off any excess."
+✓ "To make the waffles: Weigh your masa harina; or measure it by gently spooning into a cup, then sweeping off any excess."
 ? "Without stirring the batter down, portion it into your iron using about 3/4 cup for a Belgian-style waffle or about 1/2 cup for a thinner “standard” waffle."
   ~0.75 cup  [3/4 cup]
   ~0.5 cup  [1/2 cup]
@@ -833,7 +833,7 @@
   160 °C  [160 asteeseen]
 ? "Taputtele taikina voideltuun piirasvuokaan (ø 24 cm) ja pistele pohjaa haarukalla."
   24 cm  [24 cm]
-? "Esikypsennä 225-asteisessa uunissa 10 minuuttia."
+✓ "Esikypsennä 225-asteisessa uunissa 10 minuuttia."
   225 °C  [225-asteisessa]
 ? "Kypsennä 200 asteessa 25–35 minuuttia, kunnes pinta on kullanruskea."
   200 °C  [200 asteessa]
@@ -1228,7 +1228,7 @@
 ? "Kääri paisti folioon 15 minuutiksi."
 ✓ "Käytä grillivastusta, varo palamista! (2 minuuttia riittää)."
 ? "Pyörittele seoksesta lihapullia (noin 24 kpl) leivinpaperin päälle uunipellille."
-? "Paista 225-asteisessa uunissa 17–20 minuuttia."
+✓ "Paista 225-asteisessa uunissa 17–20 minuuttia."
   225 °C  [225-asteisessa]
 ✓ "Keitä noin 15–20 minuuttia, kunnes perunat ovat kypsiä."
 ? "Purista limen mehu (6 rkl)."

@@ -37,6 +37,11 @@ describe('sameTag', () => {
     ['30 min', '30 minuuttia'],
     ['piiras', 'piirakka'],
     ['leivonnaiset', 'suolaiset leivonnaiset'],
+    // A tag stands bare, so readings that assume an ending it doesn't
+    // show don't count: no i added before one ("chill", "chilli"), and
+    // the n of -ton is the suffix's own ("munaton" is muna + ton).
+    ['chill', 'chilli'],
+    ['munata', 'munaton'],
   ])('%j ≁ %j', (a, b) => {
     expect(sameTag(a, b)).toBe(false)
   })

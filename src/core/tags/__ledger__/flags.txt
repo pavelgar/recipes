@@ -3,9 +3,9 @@
 # ✓: flagging them is fine. ✗ (want: apart): they should not be flagged.
 # Written by the tests; see src/testing/ledger.ts for how to update it.
 #
-# 20 entries: 20 checked, of which 2 wrong; 0 unchecked.
+# 18 entries: 18 checked, of which 0 wrong; 0 unchecked.
 
-## corpus : 1137 tags, 20 other pairs flagged
+## corpus : 1137 tags, 18 other pairs flagged
 
 ✓ "asia ~ asian"
   flagged
@@ -19,9 +19,6 @@
   flagged
 ✓ "chiles ~ chiliä"
   flagged
-✗ "chill ~ chilli"
-  flagged
-  want: apart
 ✓ "filled ~ filling"
   flagged
 ✓ "green ~ greens"
@@ -32,9 +29,6 @@
   flagged
 ✓ "mixed ~ mixes"
   flagged
-✗ "munata ~ munaton"
-  flagged
-  want: apart
 ✓ "pork sausages ~ pork/sausage"
   flagged
 ✓ "slow cooked ~ slow cooker"

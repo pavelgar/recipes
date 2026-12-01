@@ -4,7 +4,7 @@
 // only compared within a language.
 
 import { englishKeys } from '@/core/words/english'
-import { finnishKeys } from '@/core/words/finnish'
+import { finnishKeys, finnishTagKeys } from '@/core/words/finnish'
 import type { Language } from '@/core/quantities/numbers'
 
 export { foldText, splitWords } from '@/core/words/text'
@@ -13,6 +13,14 @@ export { foldText, splitWords } from '@/core/words/text'
 // their keys are the same.
 export function wordKeys(word: string, language: Language): Array<string> {
   return language === 'fi' ? finnishKeys(word) : englishKeys(word)
+}
+
+// The keys of a word as the tags' duplicate check reads it: bare, as a
+// tag is written, standing alone with no ending after it, so readings
+// that assume one don't count (finnishTagKeys explains). English stems
+// a word the same either way.
+export function tagKeys(word: string, language: Language): Array<string> {
+  return language === 'fi' ? finnishTagKeys(word) : englishKeys(word)
 }
 
 // Whether two words from splitWords may be forms of one word.
