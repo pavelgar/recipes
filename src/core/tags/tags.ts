@@ -1,4 +1,4 @@
-import { foldText, wordKeys } from '@/core/words'
+import { foldText, tagKeys } from '@/core/words'
 import type { Language } from '@/core/quantities/numbers'
 
 // Tags have no language of their own, so they are read by the rules of
@@ -25,9 +25,9 @@ function read(tag: string, language: Language): Reading {
   const joined = words.join('')
   return {
     words,
-    keys: words.map((word) => new Set(wordKeys(word, language))),
+    keys: words.map((word) => new Set(tagKeys(word, language))),
     joined,
-    joinedKeys: new Set(wordKeys(joined, language)),
+    joinedKeys: new Set(tagKeys(joined, language)),
   }
 }
 
@@ -54,7 +54,9 @@ function same(a: Reading, b: Reading): boolean {
 // "tray bake"), or in number ("pasta", "pastas"; "jälkiruoka",
 // "jälkiruoat"). Other forms of a word count too ("välipala", "välipalaa"),
 // as do some English words made from one ("bake", "baking"), since search
-// treats them as one word.
+// treats them as one word. A tag stands alone, so its words are read bare:
+// endings a tag doesn't show don't count, which keeps "chill" apart from
+// "chilli" and "munata" from "munaton" (tagKeys explains what that drops).
 export function sameTag(
   a: string,
   b: string,

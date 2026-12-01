@@ -3,7 +3,7 @@
 # Written by the tests; see src/testing/ledger.ts for what ✓, ✗ and ? mean
 # and how to update it.
 #
-# 4636 entries: 560 checked, of which 2 wrong; 4076 unchecked.
+# 4636 entries: 568 checked, of which 2 wrong; 4068 unchecked.
 
 ## arla.fi (fi, metric): 332 lines, 294 entries; 229 measured, 63 counted, 40 no-amount, 0 unrecognised
 
@@ -795,7 +795,7 @@
   measured 1 tbsp  [1 tbsp]
 ? "100g plain flour"
   measured 100 g  [100g]
-? "50g rolled oats"
+✓ "50g rolled oats"
   measured 50 g  [50g]
 ? "100g butter cut into cubes"
   measured 100 g  [100g]
@@ -1382,7 +1382,7 @@
   measured 0.25 cup  [1/4 cup]
 ? "1 1/4 cups granulated sugar"
   measured 1.25 cup  [1 1/4 cups]
-? "1 1/4 cups packed brown sugar"
+✓ "1 1/4 cups packed brown sugar"
   measured 1.25 cup  [1 1/4 cups]
 ? "1 tablespoon vanilla"
   measured 1 tbsp  [1 tablespoon]
@@ -2539,7 +2539,7 @@
   no-amount
 ✓ "Ruokosiirappia aprikooseille"
   no-amount
-? "rommia"
+✓ "rommia"
   no-amount
 ✓ "kakun kuorrutus:"
   no-amount
@@ -4021,7 +4021,7 @@
   counted 1 | total 1.5 lb  [1] [1-1/2 pounds]
 ? "2 teaspoons Sriracha chili sauce or 1 teaspoon hot pepper sauce"
   measured 2 tsp | more 1 tsp  [2 teaspoons] [1 teaspoon]
-? "3-1/2 cups all-purpose flour"
+✓ "3-1/2 cups all-purpose flour"
   measured 3.5 cup  [3-1/2 cups]
 ? "1-1/3 cups butter, softened"
   measured 1.333 cup  [1-1/3 cups]
@@ -5733,7 +5733,7 @@
   counted 2 clove  [2 clove]
 ? "1 cup (250ml) coconut milk"
   measured 1 cup = 250 ml  [1 cup] [250ml]
-? "1 stick lemongrass, bruised"
+✓ "1 stick lemongrass, bruised"
   counted 1 stick  [1 stick]
 ? "1 tablespoon fish sauce"
   measured 1 tbsp  [1 tablespoon]
@@ -6733,7 +6733,7 @@
   measured 0.5 cup  [0.5 cup]
 ? "0.5 cup grated Parmesan cheese"
   measured 0.5 cup  [0.5 cup]
-? "2 tablespoons chopped fresh basil"
+✓ "2 tablespoons chopped fresh basil"
   measured 2 tbsp  [2 tablespoons]
 ? "2 teaspoons grated lemon peel"
   measured 2 tsp  [2 teaspoons]
@@ -7941,7 +7941,7 @@
   counted 1  [1]
 ? "1 dl hienonnettua tuoretta tilliä"
   measured 1 dl  [1 dl]
-? "1 kg porkkanoita (uusia)"
+✓ "1 kg porkkanoita (uusia)"
   measured 1 kg  [1 kg]
 ? "200 g (3-4 dl)  puolukoita"
   measured 200 g = 3-4 dl  [200 g] [3-4 dl]
@@ -8408,7 +8408,7 @@
   measured 6-7 dl  [6–7 dl]
 ✓ "75 g  voita "
   measured 75 g  [75 g]
-? "150 g  tummaa suklaata "
+✓ "150 g  tummaa suklaata "
   measured 150 g  [150 g]
 ? "50 g  voita"
   measured 50 g  [50 g]
