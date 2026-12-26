@@ -157,6 +157,8 @@ export type LedgerCheck = {
   // The ledger with the current readings and statuses updated as described
   // above.
   readonly updated: string
+  // Checked positives missing from the new input block automatic regeneration.
+  readonly lostAccepted: number
   // How many entries of the updated ledger are to check.
   readonly toCheck: number
 }
@@ -222,16 +224,18 @@ export function checkLedger(options: {
       entries.push({ ...before, status, reading })
     }
   }
+  let lostAccepted = 0
   for (const [k, e] of old) {
-    if (!seen.has(k))
-      problems.push(`removed: ${e.group} ${JSON.stringify(e.text)}`)
+    if (seen.has(k)) continue
+    if (e.status === '✓') lostAccepted++
+    problems.push(`removed: ${e.group} ${JSON.stringify(e.text)}`)
   }
   const updated = render(options.title, entries, options.summarise)
   if (problems.length === 0 && updated !== source) {
     problems.push(`${options.path} is out of date in its counts or layout`)
   }
   const toCheck = entries.filter((e) => e.status === '!').length
-  return { problems, updated, toCheck }
+  return { problems, updated, toCheck, lostAccepted }
 }
 
 // Runs a ledger check in a test: fails with the problems, or with
@@ -245,6 +249,12 @@ export function assertLedger(
   if (check.problems.length === 0) return
   const judge = `Mark each ! entry ✓, or ✗ with want lines, by DESIGN.md and the ledger's header (src/core/AGENTS.md).`
   if (process.env.UPDATE_LEDGER) {
+    if (check.lostAccepted) {
+      fail(
+        `${path} lost ${check.lostAccepted} accepted examples. Restore them before regeneration.`,
+      )
+      return
+    }
     writeFileSync(path, check.updated)
     if (check.toCheck > 0) {
       fail(`${path} has ${check.toCheck} entries to check. ${judge}`)

@@ -20,9 +20,25 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+          persist-credentials: false
       - uses: actions/setup-node@v7
         with:
           node-version: 24
+      - name: Compare accepted examples with the PR base
+        if: github.event_name == 'pull_request'
+        run: |
+          base=$(git rev-parse HEAD^1)
+          mkdir -p "$RUNNER_TEMP/accepted/"{scripts,src/testing}
+          git show "$base:src/testing/ledger.ts" > "$RUNNER_TEMP/accepted/src/testing/ledger.ts"
+          # The first PR introducing this check has no base script yet.
+          if git cat-file -e "$base:scripts/check-accepted.ts"; then
+            git show "$base:scripts/check-accepted.ts" > "$RUNNER_TEMP/accepted/scripts/check-accepted.ts"
+          else
+            cp scripts/check-accepted.ts "$RUNNER_TEMP/accepted/scripts/"
+          fi
+          node "$RUNNER_TEMP/accepted/scripts/check-accepted.ts" "$base"
       - uses: oven-sh/setup-bun@v2
         with:
           # The version the Dockerfile builds with.

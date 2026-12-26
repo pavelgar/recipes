@@ -1,8 +1,8 @@
-import { mkdtempSync, writeFileSync } from 'node:fs'
+import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { describe, expect, it } from 'vitest'
-import { checkLedger, parseLedger } from '@/testing/ledger'
+import { describe, expect, it, vi } from 'vitest'
+import { assertLedger, checkLedger, parseLedger } from '@/testing/ledger'
 import type { LedgerItem } from '@/testing/ledger'
 
 const ledger = (source: string, items: Array<LedgerItem>, sampled = false) => {
@@ -108,6 +108,32 @@ describe('checkLedger', () => {
       { group: 'site', text: 'line', reading: ['a', 'c'] },
     ])
     expect(check.updated).toContain('✓ "line"\n  a\n  c\n')
+  })
+
+  it('distinguishes lost accepted lines from additions and unchecked removals', () => {
+    const source = file('✓ "line"\n  a\n', 'old counts')
+    expect(ledger(source, []).lostAccepted).toBe(1)
+    expect(ledger(source, [item('changed')]).lostAccepted).toBe(0)
+    expect(ledger(file('? "line"\n  a\n', 'old counts'), []).lostAccepted).toBe(
+      0,
+    )
+  })
+
+  it('keeps the original file when regeneration would drop a checked positive', () => {
+    const source = file('✓ "line"\n  a\n', 'old counts')
+    const path = join(mkdtempSync(join(tmpdir(), 'ledger-')), 'ledger.txt')
+    writeFileSync(path, source)
+    const fail = vi.fn()
+    vi.stubEnv('UPDATE_LEDGER', '1')
+    try {
+      assertLedger(ledger(source, []), path, fail)
+      expect(fail).toHaveBeenCalledWith(
+        expect.stringContaining('lost 1 accepted'),
+      )
+      expect(readFileSync(path, 'utf8')).toBe(source)
+    } finally {
+      vi.unstubAllEnvs()
+    }
   })
 
   it('reports lines that left the corpus and stale counts', () => {
